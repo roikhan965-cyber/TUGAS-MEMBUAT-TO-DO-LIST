@@ -1,0 +1,744 @@
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at top left, #dbeafe, transparent 40%),
+    linear-gradient(135deg, #f1f5f9, #eef2ff);
+  color: #1e293b;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.app {
+  width: 100%;
+  max-width: 680px;
+  margin: 35px auto;
+  padding: 42px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 26px;
+  box-shadow: 0 25px 70px rgba(30, 64, 175, 0.10);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.app h1 {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.app > p {
+  text-align: center;
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+/* =========================
+   INPUT FORM
+========================= */
+
+.app form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.app form input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.app form input::placeholder {
+  color: #94a3b8;
+}
+
+.app form input:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10);
+}
+
+.app form button {
+  padding: 14px 25px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.22);
+  transition: all 0.25s ease;
+}
+
+.app form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.30);
+}
+
+/* =========================
+   TASK SUMMARY
+========================= */
+
+.todo-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.todo-summary p {
+  padding: 20px 15px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eff6ff, #f8faff);
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.todo-summary p:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   TODO LIST
+========================= */
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.todo-list > p {
+  padding: 28px 15px;
+  text-align: center;
+  color: #94a3b8;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 15px;
+}
+
+/* =========================
+   TODO ITEM
+========================= */
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+  transition: all 0.25s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.todo-item span {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.todo-item button {
+  padding: 9px 15px;
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #ffe4e6;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.todo-item button:hover {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #e11d48;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .app {
+    margin: 20px auto;
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .app h1 {
+    font-size: 29px;
+  }
+
+  .app form {
+    flex-direction: column;
+  }
+
+  .app form button {
+    width: 100%;
+  }
+
+  .todo-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-item {
+    padding: 13px;
+    gap: 10px;
+  }
+}
+
+/* ===== PREMIUM DESIGN UPGRADE ===== */
+
+.app {
+  position: relative;
+  overflow: hidden;
+  padding-top: 48px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Garis aksen di bagian atas kartu */
+.app::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: linear-gradient(
+    90deg,
+    #1d4ed8,
+    #60a5fa,
+    #818cf8
+  );
+}
+
+/* Judul lebih menonjol */
+.app h1 {
+  font-size: 40px;
+  letter-spacing: -1.5px;
+  background: linear-gradient(
+    120deg,
+    #172554,
+    #2563eb
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Deskripsi */
+.app > p {
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+/* Input lebih modern */
+.app form input {
+  background: #f8faff;
+  border-color: #dbeafe;
+}
+
+.app form input:focus {
+  transform: translateY(-1px);
+}
+
+/* Tombol tambah */
+.app form button {
+  min-width: 115px;
+  letter-spacing: 0.3px;
+}
+
+.app form button:active {
+  transform: scale(0.97);
+}
+
+/* Kartu statistik */
+.todo-summary p {
+  position: relative;
+  overflow: hidden;
+  padding: 23px 15px;
+  border: none;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.06);
+}
+
+.todo-summary p::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  right: -18px;
+  top: -18px;
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 50%;
+}
+
+/* Item tugas */
+.todo-item {
+  border-left: 4px solid #60a5fa;
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #f8fbff
+  );
+}
+
+.todo-item:has(input:checked) {
+  border-left-color: #22c55e;
+  background: #f0fdf4;
+}
+
+/* Tombol hapus */
+.todo-item button {
+  letter-spacing: 0.2px;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .app h1 {
+    font-size: 31px;
+  }
+}
+
+/* ==================================
+   PREMIUM PRODUCTIVITY DASHBOARD
+================================== */
+
+/* Background lebih hidup */
+body {
+  background:
+    radial-gradient(ellipse at 10% 10%, #dbeafe 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 85%, #e9d5ff 0%, transparent 35%),
+    linear-gradient(135deg, #f8faff, #eef2ff);
+}
+
+/* Kartu utama */
+.app {
+  max-width: 720px;
+  margin: 55px auto;
+  padding: 45px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 30px 80px rgba(30, 64, 175, 0.12),
+    0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* Aksen atas */
+.app::before {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #6366f1,
+    #a855f7
+  );
+}
+
+/* Judul */
+.app h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+  letter-spacing: -1.8px;
+  font-weight: 850;
+}
+
+.app h1::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 5px;
+  margin: 13px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #a855f7);
+}
+
+/* Deskripsi */
+.app > p {
+  font-size: 15px;
+  margin-top: 15px;
+  margin-bottom: 38px;
+  color: #64748b;
+}
+
+/* Input tugas */
+.app form {
+  padding: 8px;
+  background: #f8faff;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.app form input {
+  border: none;
+  background: transparent;
+  padding: 14px;
+}
+
+.app form input:focus {
+  box-shadow: none;
+  transform: none;
+}
+
+.app form button {
+  min-width: 125px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.22);
+}
+
+/* Ringkasan */
+.todo-summary {
+  gap: 18px;
+  margin-top: 30px;
+  margin-bottom: 35px;
+}
+
+.todo-summary p {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #e0e7ff;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #eff6ff, #f5f3ff);
+  color: #1e40af;
+  font-size: 15px;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.06);
+}
+
+.todo-summary p:first-child::before {
+  content: "◷";
+  font-size: 25px;
+  color: #2563eb;
+}
+
+.todo-summary p:last-child::before {
+  content: "✓";
+  font-size: 25px;
+  color: #16a34a;
+}
+
+/* Area daftar tugas */
+.todo-list {
+  padding: 20px;
+  border: 1px solid #edf0f7;
+  border-radius: 20px;
+  background: #fafbff;
+  gap: 14px;
+}
+
+/* Kondisi belum ada tugas */
+.todo-list > p {
+  padding: 38px 15px;
+  border: 1px dashed #c7d2fe;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f8faff, #f5f3ff);
+  color: #64748b;
+  font-size: 15px;
+}
+
+.todo-list > p::before {
+  content: "✦";
+  display: block;
+  margin-bottom: 12px;
+  font-size: 35px;
+  color: #818cf8;
+}
+
+/* Item tugas */
+.todo-item {
+  padding: 17px 18px;
+  border: 1px solid #e5eaf5;
+  border-left: 4px solid #6366f1;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.035);
+  transition: all 0.25s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-3px);
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.10);
+}
+
+.todo-item:has(input:checked) {
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.todo-item button {
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+/* Animasi */
+.app,
+.todo-item,
+.todo-summary p,
+.app form button {
+  transition: all 0.25s ease;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+  .app {
+    margin: 20px auto;
+    padding: 28px 20px;
+    border-radius: 22px;
+  }
+
+  .app h1 {
+    font-size: 33px;
+  }
+
+  .todo-list {
+    padding: 12px;
+  }
+
+  .todo-summary {
+    gap: 12px;
+  }
+}
+
+/* =================================
+   TASKFLOW - FINAL VISUAL UPGRADE
+================================= */
+
+body {
+  background-color: #f4f6ff;
+  background-image:
+    radial-gradient(#c7d2fe 0.8px, transparent 0.8px),
+    radial-gradient(circle at 15% 20%, #dbeafe 0%, transparent 30%),
+    radial-gradient(circle at 85% 80%, #ede9fe 0%, transparent 30%);
+  background-size: 24px 24px, auto, auto;
+}
+
+/* MAIN CARD */
+.app {
+  max-width: 760px;
+  padding: 48px;
+  margin: 55px auto;
+  border-radius: 30px;
+  background: #ffffff;
+  border: 1px solid #e8edfa;
+  box-shadow:
+    0 35px 80px rgba(49, 46, 129, 0.10),
+    0 8px 25px rgba(37, 99, 235, 0.05);
+}
+
+/* LABEL HEADER */
+.app::after {
+  content: "PERSONAL WORKSPACE";
+  position: absolute;
+  top: 27px;
+  right: 35px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* TITLE */
+.app h1 {
+  font-size: 44px;
+  font-weight: 850;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+
+.app > p {
+  color: #7c8499;
+  font-size: 15px;
+  margin-bottom: 38px;
+}
+
+/* INPUT AREA */
+.app form {
+  padding: 9px;
+  border-radius: 17px;
+  background: #f8faff;
+  border: 1px solid #e4e9f5;
+  box-shadow: 0 5px 15px rgba(30, 41, 59, 0.04);
+}
+
+.app form input {
+  font-size: 15px;
+}
+
+.app form button {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #315eea, #6548e8);
+  box-shadow: 0 6px 15px rgba(79, 70, 229, 0.20);
+}
+
+/* STATISTICS */
+.todo-summary {
+  gap: 18px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.todo-summary p {
+  min-height: 125px;
+  padding: 22px;
+  border-radius: 19px;
+  position: relative;
+  text-align: left;
+  align-items: flex-start;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(30, 64, 175, 0.06);
+}
+
+.todo-summary p:first-child {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  color: #1d4ed8;
+}
+
+.todo-summary p:last-child {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #047857;
+}
+
+.todo-summary p::after {
+  width: 95px;
+  height: 95px;
+  right: -25px;
+  top: -25px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* TASK LIST PANEL */
+.todo-list {
+  padding: 22px;
+  border-radius: 20px;
+  background: #f8faff;
+  border: 1px solid #edf0f8;
+  min-height: 145px;
+}
+
+/* EMPTY STATE */
+.todo-list > p {
+  padding: 30px 15px;
+  background: #ffffff;
+  border: 1px dashed #c7d2fe;
+  border-radius: 15px;
+  color: #7c8499;
+  font-weight: 500;
+}
+
+.todo-list > p::before {
+  content: "✦";
+  display: block;
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #818cf8;
+}
+
+/* TASK ITEM */
+.todo-item {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid #e8edf5;
+  border-left: 4px solid #6366f1;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.04);
+}
+
+.todo-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(79, 70, 229, 0.10);
+}
+
+.todo-item button {
+  border-radius: 9px;
+  padding: 9px 14px;
+}
+
+/* SMALL SCREEN */
+@media (max-width: 600px) {
+  .app {
+    margin: 35px auto;
+    padding: 35px 20px;
+  }
+
+  .app::after {
+    top: 15px;
+    right: 18px;
+    font-size: 8px;
+  }
+
+  .app h1 {
+    font-size: 34px;
+  }
+
+  .todo-summary p {
+    min-height: 100px;
+  }
+}
